@@ -50,6 +50,9 @@
    #:caltime->local-time
    #:caltime->universal-time
 
+   #:local-time->date
+   #:local-time->walltime
+   #:local-time->caltime
    ;; constants
    #:+months-per-year+
    #:+days-per-week+
