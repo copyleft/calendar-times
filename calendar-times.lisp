@@ -50,6 +50,10 @@
    #:caltime->local-time
    #:caltime->universal-time
 
+   #:universal->caltime
+   #:universal->date
+   #:universal->walltime
+   
    ;; constants
    #:+months-per-year+
    #:+days-per-week+
@@ -420,6 +424,31 @@ The order of the list of values is the same as passed to the constructor functio
              (local-time:timestamp-hour caltime)))
 
 (defgeneric local-time->caltime (local-time caltime-class))
+
+(defmethod local-time->caltime (local-time (caltime-class (eql 'date)))
+  (local-time->date local-time))
+
+(defmethod local-time->caltime (local-time (caltime-class (eql 'walltime)))
+  (local-time->walltime local-time))
+
+(defgeneric universal->caltime (universal caltime-class)
+  (:documentation "UNIVERSAL to CALTIME conversion"))
+
+(defmethod universal->caltime (universal (caltime-class symbol))
+  "Convert UNIVERSAL-TIME to CALTIME."
+  (local-time->caltime
+   (local-time:universal-to-timestamp universal)
+   caltime-class))
+
+(defun universal->date (universal)
+  "Convert UNIVERSAL-TIME to DATE"
+  (local-time->date
+   (local-time:universal-to-timestamp universal)))
+
+(defun universal->walltime (universal)
+  "Convert UNIVERSAL-TIME to WALLTIME"
+  (local-time->walltime
+   (local-time:universal-to-timestamp universal)))
 
 ;; ** Formatting
 
